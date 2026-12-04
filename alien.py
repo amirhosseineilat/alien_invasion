@@ -6,6 +6,7 @@ class Alien(Sprite):
     def __init__(self,ai_game, *groups):
         super().__init__(*groups)
         self.screen = ai_game.screen
+        self.settings = ai_game.settings
 
         self.image = pygame.image.load("images/alien2.png")
         self.rect = self.image.get_rect()
@@ -15,4 +16,7 @@ class Alien(Sprite):
 
         self.x = float(self.rect.x)
 
-        
+    def update(self):
+        self.x += self.settings.alien_speed
+        self.rect.x = self.x
+
